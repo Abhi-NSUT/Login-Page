@@ -34,11 +34,14 @@ To enable Google Sign-In, you need to:
    - Click "Create Credentials" > "OAuth client ID"
    - Choose "Web application"
    - Add authorized JavaScript origins:
-     - `http://localhost:8000`
-     - `http://127.0.0.1:8000`
-     - Or your domain if deploying (e.g., `https://yourapp.com`)
-   - Add authorized redirect URIs (if needed)
-   - Copy the Client ID
+     - For local development:
+       - `http://localhost:8000`
+       - `http://127.0.0.1:8000`
+     - For GitHub Pages deployment:
+       - `https://yourusername.github.io`
+       - `https://yourusername.github.io/your-repo-name`
+   - Add authorized redirect URIs (if needed; usually not required for Google Sign-In button)
+   - Click "Save" and copy the generated Client ID
 
 4. **Update the Code:**
    - Open `index.html`
@@ -131,3 +134,19 @@ Free to use for learning and demonstration purposes.
 
 - `https://yourusername.github.io`
 - `https://yourusername.github.io/sso-notes-app`
+
+## Google Sign-In Setup (IMPORTANT)
+
+If you want to use Google Sign-In, you must add your own Google Client ID to `index.html`:
+
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Create OAuth 2.0 credentials for a Web application
+3. Add your GitHub Pages URL (e.g., `https://abhi-nsut.github.io`) as an authorized JavaScript origin
+4. Copy your Client ID
+5. Open `index.html` and replace:
+   ```html
+   data-client_id="YOUR_GOOGLE_CLIENT_ID"
+   ```
+   with your actual Client ID
+
+Demo login will work for everyone without any setup.
