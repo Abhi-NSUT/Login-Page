@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple SSO Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-card" id="loginCard">
+            <h1>Welcome</h1>
+            <p class="subtitle">Sign in to continue</p>
+            
+            <div class="sso-buttons">
+                <div id="g_id_onload"
+                     data-client_id="YOUR_GOOGLE_CLIENT_ID"
+                     data-callback="handleCredentialResponse"
+                     data-auto_prompt="false">
+                </div>
+                <div class="g_id_signin"
+                     data-type="standard"
+                     data-size="large"
+                     data-theme="outline"
+                     data-text="sign_in_with"
+                     data-shape="rectangular"
+                     data-logo_alignment="left">
+                </div>
+            </div>
+
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+            <button class="demo-login-btn" onclick="demoLogin()">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 11C11.6569 11 13 9.65685 13 8C13 6.34315 11.6569 5 10 5C8.34315 5 7 6.34315 7 8C7 9.65685 8.34315 11 10 11Z" fill="currentColor"/>
+                    <path d="M3 18C3 14.134 6.13401 11 10 11C13.866 11 17 14.134 17 18H3Z" fill="currentColor"/>
+                </svg>
+                Continue as Demo User
+            </button>
+        </div>
+
+        <div class="profile-card" id="profileCard" style="display: none;">
+            <div class="profile-header">
+                <h2>Welcome Back!</h2>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            
+            <div class="profile-content">
+                <img id="userPhoto" src="" alt="Profile" class="profile-photo">
+                <h3 id="userName">User Name</h3>
+                <p id="userEmail" class="user-email">user@example.com</p>
+            </div>
+
+            <div class="profile-info">
+                <div class="info-item">
+                    <span class="info-label">Login Method:</span>
+                    <span id="loginMethod" class="info-value">Google</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Notes:</span>
+                    <span id="noteCount" class="info-value">0</span>
+                </div>
+            </div>
+
+            <!-- Notes Section -->
+            <div class="notes-section">
+                <div class="notes-header">
+                    <h3>My Notes</h3>
+                    <button class="add-note-btn" onclick="showAddNoteForm()">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Add Note
+                    </button>
+                </div>
+
+                <div class="add-note-form" id="addNoteForm" style="display: none;">
+                    <input type="text" id="noteTitle" placeholder="Note title..." maxlength="100">
+                    <textarea id="noteContent" placeholder="Write your note here..." rows="4"></textarea>
+                    <div class="form-actions">
+                        <button class="cancel-btn" onclick="hideAddNoteForm()">Cancel</button>
+                        <button class="save-btn" onclick="saveNote()">Save Note</button>
+                    </div>
+                </div>
+
+                <div class="notes-list" id="notesList">
+                    <div class="empty-notes">
+                        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                            <path d="M16 8H48C50.2091 8 52 9.79086 52 12V52C52 54.2091 50.2091 56 48 56H16C13.7909 56 12 54.2091 12 52V12C12 9.79086 13.7909 8 16 8Z" stroke="#CBD5E0" stroke-width="3"/>
+                            <path d="M20 20H44M20 28H44M20 36H36" stroke="#CBD5E0" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <p>No notes yet</p>
+                        <p class="empty-subtitle">Click "Add Note" to create your first note</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="script.js"></script>
+</body>
+</html>
